@@ -163,7 +163,7 @@
         if (code) {
           code.innerHTML = Prism.highlight(
             code.textContent,
-            Prism.languages[language],
+            Prism.languages[language] ?? Prism.languages.clike,
             languageCode ?? language,
           );
         }

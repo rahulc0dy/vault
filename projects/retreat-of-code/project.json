@@ -1,0 +1,47 @@
+{
+  "title": "Retreat of Code",
+  "summary": "Daily programming puzzles inspired by Advent of Code. Everyone gets their own input, so answers can’t be shared.",
+  "category": "Web",
+  "featured": false,
+  "years": "2025 to 2026",
+  "status": "Live",
+  "team": "Solo",
+  "links": [
+    { "label": "Solve a puzzle", "url": "https://retreat-of-code.vercel.app" },
+    { "label": "Source code", "url": "https://github.com/rahulc0dy/retreat-of-code" }
+  ],
+  "stack": ["Next.js", "TypeScript", "Drizzle", "PostgreSQL", "Auth.js", "Tailwind CSS"],
+  "diagram": {
+    "nodes": [
+      { "id": "player", "at": [0, 1], "icon": "user", "label": "Player", "sub": "any language will do" },
+      { "id": "google", "at": [1, 0], "icon": "key", "label": "Google sign-in", "sub": "no password to keep", "kind": "external" },
+      { "id": "site", "at": [1, 1], "icon": "browser", "label": "Puzzle page", "sub": "a new problem each day" },
+      { "id": "puzzles", "at": [1, 2], "icon": "file", "label": "Puzzle texts", "sub": "Markdown files, one per day" },
+      { "id": "generator", "at": [2, 1], "icon": "dice", "label": "Generator", "sub": "seeded with your user ID", "kind": "core" },
+      { "id": "input", "at": [3, 0], "icon": "list", "label": "Your input", "sub": "same for you, new for others" },
+      { "id": "answer", "at": [3, 2], "icon": "shield", "label": "Answer check", "sub": "solved again on the server" },
+      { "id": "db", "at": [4, 2], "icon": "db", "label": "PostgreSQL", "sub": "submissions and stars" },
+      { "id": "leaderboard", "at": [4, 1], "icon": "crown", "label": "Leaderboard", "sub": "ranked by stars" }
+    ],
+    "edges": [
+      { "from": "player", "to": "site" },
+      { "from": "google", "to": "site" },
+      { "from": "puzzles", "to": "site" },
+      { "from": "site", "to": "generator" },
+      { "from": "generator", "to": "input" },
+      { "from": "generator", "to": "answer" },
+      { "from": "answer", "to": "db", "label": "if right" },
+      { "from": "db", "to": "leaderboard" }
+    ],
+    "steps": [
+      { "title": "Open the day’s puzzle", "text": "Sign in with Google and read the problem. Each one is a plain Markdown file.", "show": ["player", "google", "site", "puzzles"] },
+      { "title": "Get your own input", "text": "Your user ID seeds a random generator, so your input is unique and always the same for you.", "show": ["site", "generator", "input"] },
+      { "title": "Submit an answer", "text": "The server rebuilds your input and solves it again to check. No answers are stored in advance.", "show": ["generator", "answer"] },
+      { "title": "Collect a star", "text": "A correct answer earns a star and moves you up the leaderboard.", "show": ["answer", "db", "leaderboard"] }
+    ]
+  },
+  "highlights": [
+    { "title": "Nothing to look up", "text": "Because inputs and answers are generated on demand, there is no answer table to keep safe." },
+    { "title": "Stars can’t drift", "text": "Saving a solution and counting stars happen in one transaction, so repeat submissions don’t add up." }
+  ]
+}

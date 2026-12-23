@@ -1,0 +1,53 @@
+{
+  "title": "AVS",
+  "subtitle": "Autonomous Vehicle Simulator",
+  "summary": "Draw a city in the browser, then watch small neural networks learn to drive through it.",
+  "category": "Games and simulation",
+  "featured": 3,
+  "years": "2025 to 2026",
+  "status": "Live",
+  "team": "Team project",
+  "links": [
+    { "label": "Open the simulator", "url": "https://avs-peg.vercel.app" },
+    { "label": "Source code", "url": "https://github.com/rahulc0dy/AVS-PEG" }
+  ],
+  "stack": ["TypeScript", "Three.js", "Next.js", "Web Workers", "TensorFlow.js", "Bun"],
+  "screenshot": "The simulator’s editor: a 3D road network with lanes and intersections, and a settings panel on the left",
+  "diagram": {
+    "groups": [{ "label": "Web Worker, one per car", "nodes": ["sensors", "network", "physics"] }],
+    "nodes": [
+      { "id": "osm", "at": [0, 0], "icon": "map", "label": "OpenStreetMap", "sub": "real streets to start from", "kind": "external" },
+      { "id": "editor", "at": [1, 0], "icon": "pencil", "label": "World editor", "sub": "draw roads, place lights and signs" },
+      { "id": "world", "at": [2, 0], "icon": "graph", "label": "Road graph", "sub": "lanes and junctions, built for you" },
+      { "id": "sensors", "at": [2, 1], "icon": "sensor", "label": "Sensors", "sub": "rays that feel for borders and cars" },
+      { "id": "network", "at": [3, 1], "icon": "brain", "label": "Neural network", "sub": "decides steering and speed", "kind": "core" },
+      { "id": "physics", "at": [4, 1], "icon": "car", "label": "Physics", "sub": "moves the car, detects crashes" },
+      { "id": "view", "at": [4, 0], "icon": "cube", "label": "3D view", "sub": "drawn with Three.js" },
+      { "id": "score", "at": [4, 2], "icon": "flag", "label": "Score", "sub": "how far along the route it got" },
+      { "id": "mutate", "at": [3, 2], "icon": "loop", "label": "Mutation", "sub": "copy the best brain, change it a little" }
+    ],
+    "edges": [
+      { "from": "osm", "to": "editor" },
+      { "from": "editor", "to": "world" },
+      { "from": "world", "to": "sensors" },
+      { "from": "sensors", "to": "network" },
+      { "from": "network", "to": "physics" },
+      { "from": "physics", "to": "view" },
+      { "from": "physics", "to": "score" },
+      { "from": "score", "to": "mutate" },
+      { "from": "mutate", "to": "network", "label": "next generation" }
+    ],
+    "steps": [
+      { "title": "Build a world", "text": "Draw roads by hand or import real streets. Lanes, arrows and junctions appear on their own.", "show": ["osm", "editor", "world"] },
+      { "title": "Sense", "text": "Each car sends out rays to feel for road borders and traffic, and reads lights and stop signs.", "show": ["world", "sensors"] },
+      { "title": "Drive", "text": "A small network turns those readings into accelerate, brake, left or right.", "show": ["sensors", "network", "physics", "view"], "edges": ["sensors>network", "network>physics", "physics>view"] },
+      { "title": "Score the run", "text": "A car’s score is how much of the route it finished before it crashed or arrived.", "show": ["physics", "score"] },
+      { "title": "Evolve", "text": "The best brain is kept, copied and slightly changed. Then a new generation sets off.", "show": ["score", "mutate", "network"] }
+    ]
+  },
+  "highlights": [
+    { "title": "Open the brain while it drives", "text": "Weights and activations are shown live, and you can scroll over a connection to change it mid-run." },
+    { "title": "Smooth with many cars", "text": "Every car’s physics and network run in its own worker, away from the thread that draws the page." },
+    { "title": "Or drive it yourself", "text": "Manual mode gives you the keyboard and a driver’s-eye camera." }
+  ]
+}

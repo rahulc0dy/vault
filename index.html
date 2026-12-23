@@ -22,9 +22,12 @@
       property="og:description"
       content="Personal vault of Rahul Chakraborty — stories, projects, art, and side quests."
     />
-    <meta property="og:image" content="https://rahulc0dy.is-a.dev/assets/images/og-image.png" />
+    <meta property="og:image" content="https://rahulc0dy.is-a.dev/assets/generated/og/home.png" />
     <meta property="og:url" content="https://rahulc0dy.is-a.dev/" />
     <meta property="og:site_name" content="Vault" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rahul Chakraborty" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -33,9 +36,16 @@
       name="twitter:description"
       content="Personal vault of Rahul Chakraborty — stories, projects, art, and side quests."
     />
-    <meta name="twitter:image" content="https://rahulc0dy.is-a.dev/assets/images/og-image.png" />
+    <meta name="twitter:image" content="https://rahulc0dy.is-a.dev/assets/generated/og/home.png" />
 
     <!-- Styles & Scripts -->
+    <link
+      rel="preload"
+      href="/assets/fonts/BasementGrotesque-Black_v1.202.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link href="common.css" rel="stylesheet" />
     <link href="homepage.css" rel="stylesheet" />
     <script defer src="common.js"></script>
@@ -79,7 +89,7 @@
         </div>
         <p class="desc">
           Pursuing Master of Technology in Computer Science and Engineering at Indian Institute of Technology Indore.
-          Building <a href="github.com/makeshift-engineering"><strong>Makeshift Engineering</strong></a>
+          Building <a href="https://github.com/makeshift-engineering"><strong>Makeshift Engineering</strong></a>
         </p>
       </section>
 
@@ -89,37 +99,61 @@
           <h2>Stories</h2>
           <div class="stories-container" id="stories-container">
             <ul class="stories-list">
+              <!-- recent-stories:start -->
               <li>
-                <a href="/stories/testing-shaders-locally"
-                  >Testing shaders locally <span class="story-date">20 July 2025</span>
-                  <div class="tags" style="display: inline">
-                    <span title="cpp"></span>
-                    <span title="graphics"></span>
-                  </div>
+                <a href="/stories/testing-shaders-locally/">
+                  <img
+                    class="story-thumb"
+                    src="/assets/generated/thumbnails/testing-shaders-locally.svg"
+                    alt=""
+                    width="640"
+                    height="360"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="story-title">Testing shaders locally</span>
+                  <span class="tags"><span title="cpp"></span> <span title="graphics"></span></span>
+                  <time class="story-date" datetime="2025-07-20">20 July 2025</time>
                 </a>
               </li>
               <li>
-                <a href="/stories/the-fun-of-ascii-art-and-animations"
-                  >The fun of ASCII art and animations<span class="story-date">5 July 2025</span>
-                  <div class="tags" style="display: inline">
-                    <span title="rust"></span>
-                    <span title="ffmpeg"></span>
-                  </div>
+                <a href="/stories/the-fun-of-ascii-art-and-animations/">
+                  <img
+                    class="story-thumb"
+                    src="/assets/generated/thumbnails/the-fun-of-ascii-art-and-animations.svg"
+                    alt=""
+                    width="640"
+                    height="360"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="story-title">The fun of ASCII art and animations</span>
+                  <span class="tags"><span title="rust"></span> <span title="ffmpeg"></span></span>
+                  <time class="story-date" datetime="2025-07-05">5 July 2025</time>
                 </a>
               </li>
               <li>
-                <a href="/stories/going-back-to-the-roots"
-                  >Going back to the roots <span class="story-date">21 June 2025</span>
-                  <div class="tags" style="display: inline">
-                    <span title="html"></span>
-                    <span title="css"></span>
-                    <span title="js"></span>
-                  </div>
+                <a href="/stories/going-back-to-the-roots/">
+                  <img
+                    class="story-thumb"
+                    src="/assets/generated/thumbnails/going-back-to-the-roots.svg"
+                    alt=""
+                    width="640"
+                    height="360"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="story-title">Going Back To The Roots</span>
+                  <span class="tags"
+                    ><span title="html"></span> <span title="css"></span> <span title="js"></span
+                  ></span>
+                  <time class="story-date" datetime="2025-06-21">21 June 2025</time>
                 </a>
               </li>
+              <!-- recent-stories:end -->
             </ul>
           </div>
-          <p class="center-text"><a class="stories-link" href="/stories">View All Stories</a></p>
+          <p class="center-text"><a class="stories-link" href="/stories/">View All Stories</a></p>
         </section>
 
         <section class="showcase-section row-span-2" id="projects">
@@ -127,23 +161,47 @@
           <h2>Projects</h2>
           <div class="projects-container" id="projects-container">
             <ul class="feature-card-list">
+              <!-- featured-projects:start -->
               <li>
                 <project-card
-                  project="avs-peg"
-                  href="https://avs-peg.vercel.app/"
-                  title="Autonomous Vehicle Simulation"
+                  href="/projects/sleuth-soc/"
+                  image="/assets/generated/covers/sleuth-soc.svg"
+                  title="SleuthSOC"
                 ></project-card>
               </li>
               <li>
-                <project-card project="cravyn-web-frontend" title="Cravyn — Food Delivery"></project-card>
+                <project-card
+                  href="/projects/penguin-db/"
+                  image="/assets/generated/covers/penguin-db.svg"
+                  title="PenguinDB"
+                ></project-card>
               </li>
               <li>
-                <project-card project="pong-game-with-raylib"></project-card>
+                <project-card
+                  href="/projects/avs-peg/"
+                  image="/projects/avs-peg/thumbnail.webp"
+                  title="AVS"
+                ></project-card>
               </li>
+              <li>
+                <project-card
+                  href="/projects/cravyn/"
+                  image="/projects/cravyn/thumbnail.webp"
+                  title="Cravyn"
+                ></project-card>
+              </li>
+              <li>
+                <project-card
+                  href="/projects/pong-game-with-raylib/"
+                  image="/projects/pong-game-with-raylib/thumbnail.webp"
+                  title="Pong"
+                ></project-card>
+              </li>
+              <!-- featured-projects:end -->
             </ul>
           </div>
           <p class="center-text">
-            <a class="arts-link" href="https://github.com/rahulc0dy?tab=repositories">View All Projects</a>
+            <a class="arts-link" href="/projects/">View All Projects</a>
           </p>
         </section>
 
@@ -209,7 +267,7 @@
               </li>
             </ul>
           </div>
-          <p class="center-text"><a class="arts-link" href="/art">View All Art</a></p>
+          <p class="center-text"><a class="arts-link" href="/art/">View All Art</a></p>
 
           <div class="quests-section">
             <img alt="icons" class="showcase-icon" src="assets/icons/stick-figure-icon.png" />
@@ -248,7 +306,7 @@
               <span class="skill-chip">PostgreSQL</span>
               <span class="skill-chip">Three.js</span>
             </p>
-            <p>Want to know more? <a href="/about">About me →</a></p>
+            <p>Want to know more? <a href="/about/">About me →</a></p>
           </div>
         </section>
       </div>
@@ -256,30 +314,31 @@
       <section class="info-grid">
         <div>
           <img alt="Stories icon" src="assets/icons/stories-icon.png" />
-          <a href="/stories">Stories</a>
+          <a href="/stories/">Stories</a>
         </div>
         <div>
           <img alt="Projects icon" src="assets/icons/potion-icon.png" />
-          <a href="/projects">Projects</a>
+          <a href="/projects/">Projects</a>
         </div>
         <div class="row-span-2">
           <github-heatmap></github-heatmap>
         </div>
-        <div><img alt="Art icon" src="assets/icons/art-icon.png" /> <a href="/art">My Art</a></div>
-        <div>
+        <div><img alt="Art icon" src="assets/icons/art-icon.png" /> <a href="/art/">My Art</a></div>
+        <div class="row-span-2">
           <now-playing></now-playing>
         </div>
         <div class="large-image row-span-2">
-          <img alt="Featured image" loading="lazy" decoding="async" src="assets/images/default-feature-image.png" />
-          <p>I am from Ituri</p>
+          <img alt="Map of the area around Ituri" loading="lazy" decoding="async" src="assets/images/map-ituri.png" />
+          <p>I am from <strong>Ituri</strong></p>
+          <a class="map-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
         </div>
-        <div><img alt="Music icon" src="assets/icons/music-icon.png" /> <a href="/music">Music</a></div>
         <div class="">
           <img alt="random" class="sprite" src="assets/images/running-sprite-sheet.png" style="scale: 2" />
         </div>
         <div class="large-image row-span-2">
-          <img alt="Featured image" loading="lazy" decoding="async" src="assets/images/default-feature-image.png" />
-          <p>Currently I am in Indore</p>
+          <img alt="Map of Indore" loading="lazy" decoding="async" src="assets/images/map-indore.png" />
+          <p>Currently I am in <strong>Indore</strong></p>
+          <a class="map-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
         </div>
         <div>
           <img alt="linkedin" src="assets/icons/linkedin-icon.png" />
@@ -299,16 +358,23 @@
                 counterDisplay.innerHTML = digits.map((d, i) => `<span class="${i + 1}">${d}</span>`).join("");
                 lastTime = currentTime;
               }
-              requestAnimationFrame(updateCounter);
+              frame = requestAnimationFrame(updateCounter);
             }
 
-            requestAnimationFrame(updateCounter);
+            // Only spin while the counter is on screen.
+            let frame;
+            if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+              new IntersectionObserver(([entry]) => {
+                cancelAnimationFrame(frame);
+                if (entry.isIntersecting) frame = requestAnimationFrame(updateCounter);
+              }).observe(counterDisplay);
+            }
           </script>
         </div>
         <div><p>Right now I am reading nothing.</p></div>
         <div>
           <img alt="meh" src="assets/icons/stick-figure-icon.png" />
-          <a href="/quests">Quests</a>
+          <a href="/quests/">Quests</a>
         </div>
       </section>
     </main>

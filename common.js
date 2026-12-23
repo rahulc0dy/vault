@@ -1,11 +1,3 @@
-const preloadLink = document.createElement("link");
-preloadLink.rel = "preload";
-preloadLink.href = "/assets/fonts/Iosevka-Bold.woff2";
-preloadLink.as = "font";
-preloadLink.type = "font/woff2";
-preloadLink.crossOrigin = "anonymous";
-document.head.appendChild(preloadLink);
-
 const iconLink = document.createElement("link");
 iconLink.rel = "icon";
 iconLink.type = "image/png";
@@ -83,13 +75,13 @@ customElements.define("site-navbar", class SiteNavbar extends HTMLElement {
     this.innerHTML = html`
       <nav>
         ${renderItem("/", "Home")}
-        ${renderItem("/stories", "Stories")}
-        ${renderItem("/about", "About")}
+        ${renderItem("/stories/", "Stories")}
+        ${renderItem("/about/", "About")}
         <img loading="lazy" src="${iconSrc}" alt=""
              class="${iconSrc === "/assets/icons/sheet.png" ? "site-icon-sheet" : ""}">
-        ${renderItem("/quests", "Quests")}
-        ${renderItem("/art", "Art")}
-        ${renderItem("/music", "Music")}
+        ${renderItem("/quests/", "Quests")}
+        ${renderItem("/art/", "Art")}
+        ${renderItem("/projects/", "Projects")}
       </nav>`;
 
     const passive = { passive: true };
@@ -111,7 +103,7 @@ customElements.define("site-navbar", class SiteNavbar extends HTMLElement {
     if (this.#isSelected("/about")) return "/assets/icons/me-icon.png";
     if (this.#isSelected("/quests")) return "/assets/icons/stick-figure-icon.png";
     if (this.#isSelected("/art")) return "/assets/icons/art-icon.png";
-    if (this.#isSelected("/music")) return "/assets/icons/music-icon.png";
+    if (this.#isSelected("/projects")) return "/assets/icons/potion-icon.png";
     return "/assets/icons/sheet.png";
   }
 
@@ -230,10 +222,11 @@ customElements.define("site-footer", class SiteFooter extends HTMLElement {
             <h3>Quick Links</h3>
             <nav class="footer-nav">
               <a href="/">Home</a>
-              <a href="/stories">Stories</a>
-              <a href="/about">About</a>
-              <a href="/art">Art</a>
-              <a href="/music">Music</a>
+              <a href="/stories/">Stories</a>
+              <a href="/projects/">Projects</a>
+              <a href="/about/">About</a>
+              <a href="/art/">Art</a>
+              <a href="/quests/">Quests</a>
             </nav>
           </div>
 
@@ -305,30 +298,29 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  /**
+   * Loads a custom element's code the first time one is about to scroll into view.
+   *
+   * <my-widget> comes from /components/my-widget/my-widget.js. To keep a one-off component next to
+   * the page that uses it, point at the file: <my-widget component="./my-widget.js">
+   */
   function setupAutoLoadComponents() {
-    const components = [
-      ["blog-header"],
-      ["blog-footer"],
-      ["project-card"],
-      ["code-block"],
-      ["github-heatmap"],
-      ["now-playing"],
-      ["last-played"],
-    ];
+    const requested = new Set();
 
     const intersectionObserver = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            for (let i = components.length - 1; i >= 0; i--) {
-              const [tagName, src] = components[i];
-              if (entry.target.tagName.toLowerCase() === tagName) {
-                import(src ?? `/components/${tagName}/${tagName}.js`);
-                components.splice(i, 1);
-              }
-            }
-            intersectionObserver.unobserve(entry.target);
-          }
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting) continue;
+          intersectionObserver.unobserve(target);
+
+          const tagName = target.localName;
+          if (requested.has(tagName)) continue;
+          requested.add(tagName);
+
+          const file = target.getAttribute("component") ?? `/components/${tagName}/${tagName}.js`;
+          import(new URL(file, document.baseURI)).catch((error) => {
+            console.error(`Could not load <${tagName}> from ${file}.`, error);
+          });
         }
       },
       {
@@ -336,10 +328,8 @@ document.addEventListener("DOMContentLoaded", () => {
       },
     );
 
-    for (const [tagName] of components) {
-      for (const element of document.querySelectorAll(tagName)) {
-        intersectionObserver.observe(element);
-      }
+    for (const element of document.querySelectorAll(":not(:defined)")) {
+      intersectionObserver.observe(element);
     }
   }
 
@@ -357,10 +347,3 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-autoLoadGlobalComponents();
-
-function autoLoadGlobalComponents() {
-  if (location.pathname.startsWith("/stories/")) {
-    import("components/blog-header/blog-header.js");
-  }
-}

@@ -207,7 +207,7 @@
     --card-bg: var(--surface-1);
 
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
     gap: 1rem;
     padding: 0;
 
@@ -246,6 +246,11 @@
         object-position: bottom;
         image-rendering: pixelated;
         transition: all 1s ease-in-out;
+      }
+
+      /* Diagram covers show whole instead of being cropped */
+      & img.drawing {
+        object-fit: fill;
       }
 
       & h4 {
@@ -306,12 +311,44 @@
         }
       }
 
+      & a {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 0.25rem 0.9rem;
+        align-items: center;
+      }
+
+      & .story-thumb {
+        grid-row: span 2;
+        width: 80px;
+        height: auto;
+        border-radius: 8px;
+      }
+
+      & .story-title {
+        text-wrap: pretty;
+      }
+
+      & .tags {
+        grid-column: 2;
+      }
+
       & .story-date {
+        grid-area: 1 / 3;
         font-weight: bold;
         font-size: 0.8rem;
         font-style: normal;
         color: var(--text-3);
-        float: right;
+      }
+
+      @media (max-width: 480px) {
+        & .story-date {
+          grid-area: 3 / 2;
+        }
+
+        & .story-thumb {
+          grid-row: span 3;
+        }
       }
     }
   }
@@ -416,6 +453,7 @@
       align-items: center;
       justify-content: center;
       flex: 1;
+      min-width: 0; /* Keeps the columns equal, whatever is inside. */
       position: relative;
       padding: 1rem;
       border-radius: 1rem;
@@ -443,10 +481,48 @@
         & img {
           width: 100%;
           height: 100%;
-          object-fit: cover;
-          z-index: -1;
+          object-fit: none;
+          z-index: -2;
           position: absolute;
           inset: 0;
+        }
+
+        /* Darkens the middle of the map, so the text stays readable on top of bright roads. */
+        &::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          background: radial-gradient(closest-side, rgb(4 13 14 / 0.75), transparent);
+        }
+
+        & p {
+          line-height: 1.1;
+          text-shadow: 0 0 3px #040d0e, 0 0 6px #040d0e, 0 0 14px #040d0e;
+        }
+
+        & strong {
+          display: block;
+          font-size: 2.4em;
+          font-weight: 800;
+        }
+
+        & .map-credit {
+          position: absolute;
+          right: 0;
+          bottom: 0;
+          margin: 0;
+          padding: 0.4rem 0.6rem;
+          font-size: 0.65rem;
+          font-weight: 400;
+          font-style: normal;
+          line-height: 1;
+          background: rgb(4 13 14 / 0.75);
+          border-top-left-radius: 0.6rem;
+
+          &:hover {
+            text-decoration: underline;
+          }
         }
       }
     }
@@ -457,6 +533,11 @@
       grid-auto-flow: column;
       grid-template-rows: repeat(7, auto);
       gap: 12px;
+
+      /* The widths at which a tile is too narrow for the full gap. */
+      @media screen and (max-width: 400px), screen and (min-width: 651px) and (max-width: 780px) {
+        gap: 6px;
+      }
     }
 
     github-heatmap div {

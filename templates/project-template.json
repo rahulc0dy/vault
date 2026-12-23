@@ -1,0 +1,32 @@
+{
+  "title": "My project",
+  "summary": "One or two plain sentences: what it does, and what makes it interesting.",
+  "category": "Web",
+  "featured": false,
+  "years": "2026",
+  "status": "In development",
+  "team": "Solo",
+  "links": [
+    { "label": "Open it", "url": "https://example.com" },
+    { "label": "Source code", "url": "https://github.com/rahulc0dy/my-project" }
+  ],
+  "stack": ["TypeScript", "PostgreSQL"],
+  "diagram": {
+    "nodes": [
+      { "id": "visitor", "at": [0, 0], "icon": "user", "label": "Visitor", "sub": "asks a question", "kind": "external" },
+      { "id": "app", "at": [1, 0], "icon": "browser", "label": "App", "sub": "the part that matters most", "kind": "core" },
+      { "id": "store", "at": [2, 0], "icon": "db", "label": "Database", "sub": "remembers the answers" }
+    ],
+    "edges": [
+      { "from": "visitor", "to": "app", "label": "asks" },
+      { "from": "app", "to": "store", "both": true }
+    ],
+    "steps": [
+      { "title": "Ask", "text": "What happens first, in one or two short sentences.", "show": ["visitor", "app"] },
+      { "title": "Remember", "text": "What happens next.", "show": ["app", "store"] }
+    ]
+  },
+  "highlights": [
+    { "title": "One thing worth knowing", "text": "A decision you are proud of, or a problem that was hard to solve." }
+  ]
+}

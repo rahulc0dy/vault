@@ -1,0 +1,45 @@
+{
+  "title": "Uncastle",
+  "summary": "Chess with a twist for Android. Roll dice for your moves, or play Uno cards on your opponent, and level up as you go.",
+  "category": "Games and simulation",
+  "featured": false,
+  "years": "2026",
+  "status": "In development",
+  "team": "Solo",
+  "links": [{ "label": "Source code", "url": "https://github.com/rahulc0dy/unchess" }],
+  "stack": ["Godot 4", "GDScript", "Go", "WebSockets", "Docker"],
+  "diagram": {
+    "nodes": [
+      { "id": "phones", "at": [0, 1], "icon": "phone", "label": "Two phones", "sub": "send moves, show what they’re told" },
+      { "id": "check", "at": [1, 0], "icon": "shield", "label": "Command check", "sub": "only known commands get in" },
+      { "id": "match", "at": [2, 1], "icon": "crown", "label": "The match", "sub": "the only one who decides", "kind": "core" },
+      { "id": "views", "at": [1, 2], "icon": "eye", "label": "Player views", "sub": "hide the other hand and the fog" },
+      { "id": "modes", "at": [3, 1], "icon": "dice", "label": "Modes", "sub": "Standard, Dice and Uno Chess" },
+      { "id": "board", "at": [4, 1], "icon": "board", "label": "Board", "sub": "legal moves, checkmate, draws" },
+      { "id": "ai", "at": [3, 0], "icon": "chip", "label": "Computer player", "sub": "three levels, plays offline" },
+      { "id": "progress", "at": [3, 2], "icon": "star", "label": "Progress", "sub": "XP, coins, Elo and quests" }
+    ],
+    "edges": [
+      { "from": "phones", "to": "check", "out": "top", "in": "left" },
+      { "from": "check", "to": "match", "out": "right", "in": "top" },
+      { "from": "ai", "to": "match", "out": "left", "in": "top" },
+      { "from": "match", "to": "modes", "both": true },
+      { "from": "modes", "to": "board", "both": true },
+      { "from": "match", "to": "views", "out": "bottom", "in": "right" },
+      { "from": "views", "to": "phones", "out": "left", "in": "bottom" },
+      { "from": "match", "to": "progress", "out": "bottom", "in": "left" }
+    ],
+    "steps": [
+      { "title": "Make a move", "text": "A phone sends a command such as “move” or “play card”. Unknown commands are thrown out.", "show": ["phones", "check"] },
+      { "title": "Ask the referee", "text": "One match object owns the game. The same code runs on the server online and on the phone offline.", "show": ["check", "match", "ai"] },
+      { "title": "Apply the twist", "text": "Each mode bends the rules in its own way, on top of one strict chess board.", "show": ["match", "modes", "board"] },
+      { "title": "Show each side", "text": "Players only receive what they’re allowed to see. The deck and the opponent’s cards never leave the server.", "show": ["match", "views", "phones"] },
+      { "title": "Level up", "text": "Offline games against the computer earn XP, coins and a rating for each mode.", "show": ["match", "progress"] }
+    ]
+  },
+  "highlights": [
+    { "title": "Cheating is hard by design", "text": "Clocks, dice and decks run on the server, and a player’s seat comes from their connection, not from what they claim." },
+    { "title": "Drop out, drop back in", "text": "Lose your connection and the app reconnects to your seat. You have a minute before it counts as leaving." },
+    { "title": "Chess rules, proven by counting", "text": "Move generation is tested by counting every possible position from known starting points." }
+  ]
+}

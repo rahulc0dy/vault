@@ -1,0 +1,549 @@
+/*------------------------ PROJECT PAGES ---------------------------*/
+:root {
+  --signal: #17e5d2;
+  --panel: #061515;
+}
+
+.project-page h1,
+.project-index h1 {
+  margin: 0;
+  color: var(--text-1);
+  font-family: "Basement Grotesque", Iosevka, "Space Mono", monospace;
+  font-size: clamp(2.4rem, 8vw, 6rem);
+  line-height: 1;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.project-page h2,
+.project-index h2 {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 1.5rem;
+  font-style: italic;
+}
+
+.project-summary {
+  max-width: 34em;
+  margin-block: 1.5rem;
+  padding-left: 1em;
+  border-left: 0.5em solid var(--text-1);
+  border-radius: 1em;
+  font-family: "Pixelify Sans Variable", Iosevka, monospace;
+  font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.project-header {
+  padding-block: 3rem 2.5rem;
+}
+
+.project-back {
+  margin: 0 0 1rem;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+
+  & a {
+    padding: 0.55em 1.1em;
+    border: 2px solid var(--text-1);
+    border-radius: 5rem;
+    color: var(--text-1);
+    font-family: Iosevka, "Space Mono", monospace;
+    font-weight: bold;
+    text-decoration: none;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+
+    &:first-child,
+    &:hover {
+      background: var(--text-1);
+      color: #040d0e;
+    }
+
+    &:first-child:hover {
+      background: var(--text-2);
+    }
+  }
+}
+
+.project-page :focus-visible,
+.project-index :focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 3px;
+}
+
+/*------------------------ DIAGRAM ---------------------------*/
+project-diagram {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  width: min(1300px, 100% - 2rem);
+  margin-inline: auto;
+
+  & figure,
+  & .steps {
+    grid-column: 1 / -1;
+  }
+
+  & figure {
+    margin: 0;
+    padding: clamp(0.75rem, 2vw, 1.75rem);
+    border-radius: 24px;
+    background: var(--panel);
+  }
+
+  & .walk {
+    padding: 0.5em 1em;
+    border: 2px solid var(--overlay-2);
+    border-radius: 5rem;
+    background: none;
+    color: var(--text-1);
+    font:
+      bold 1rem Iosevka,
+      "Space Mono",
+      monospace;
+    cursor: pointer;
+
+    &:hover,
+    &[aria-pressed="true"] {
+      border-color: var(--signal);
+      color: var(--signal);
+    }
+  }
+}
+
+.icon-sprite {
+  position: absolute;
+}
+
+.diagram {
+  display: block;
+  width: 100%;
+  max-width: var(--natural);
+  height: auto;
+  margin-inline: auto;
+  font-family: Iosevka, "Space Mono", monospace;
+
+  & text {
+    fill: var(--text-1);
+    /* Keep letter spacing exact when the drawing is scaled. */
+    text-rendering: geometricPrecision;
+  }
+
+  & .node {
+    fill: var(--text-1);
+    transition: opacity 0.25s;
+
+    & rect {
+      fill: var(--surface-2);
+      stroke: #2c4a49;
+      stroke-width: 2;
+      transition: stroke 0.25s;
+    }
+
+    & .label {
+      fill: var(--text-2);
+      font-weight: bold;
+    }
+
+    & .sub {
+      fill: #9fc4c1;
+      font-style: italic;
+    }
+
+    &.external rect {
+      fill: var(--panel);
+      stroke: #4d706e;
+      stroke-dasharray: 7 6;
+    }
+
+    &.core {
+      fill: #040d0e;
+
+      & rect {
+        fill: var(--text-1);
+        stroke: var(--text-1);
+      }
+
+      & .label,
+      & .sub {
+        fill: #040d0e;
+      }
+    }
+
+    &.on rect {
+      stroke: var(--signal);
+      stroke-width: 3;
+    }
+  }
+
+  & .edge {
+    transition: opacity 0.25s;
+
+    & .line {
+      fill: none;
+      stroke: #5c8582;
+      stroke-width: 2;
+    }
+
+    & .head {
+      fill: #81afac;
+    }
+
+    & text {
+      fill: var(--text-1);
+      font-weight: bold;
+    }
+
+    /* A square "packet" that runs along the line, one line after the other. */
+    & .packet {
+      fill: none;
+      stroke: var(--signal);
+      stroke-width: 8;
+      stroke-dasharray: 8px calc(var(--len) * 1px + 8px);
+      stroke-dashoffset: 8px;
+      opacity: 0;
+      animation: packet var(--loop) linear var(--at) infinite;
+    }
+
+    &.on .line {
+      stroke: var(--signal);
+      stroke-width: 3;
+    }
+
+    &.on .head {
+      fill: var(--signal);
+    }
+  }
+
+  & .group {
+    transition: opacity 0.25s;
+
+    & rect {
+      fill: rgba(185, 221, 218, 0.05);
+      stroke: none;
+    }
+
+    & .tab {
+      fill: var(--panel);
+    }
+
+    & text {
+      fill: #9fc4c1;
+      font-weight: bold;
+    }
+  }
+}
+
+@keyframes packet {
+  0% {
+    stroke-dashoffset: 8px;
+    opacity: 1;
+  }
+  13% {
+    stroke-dashoffset: calc(var(--len) * -1px);
+    opacity: 1;
+  }
+  13.1%,
+  100% {
+    stroke-dashoffset: calc(var(--len) * -1px);
+    opacity: 0;
+  }
+}
+
+/* While a step is picked, everything outside it steps back. */
+project-diagram[data-step] .diagram {
+  & .node:not(.on),
+  & .edge:not(.on) {
+    opacity: 0.22;
+  }
+
+  & .edge:not(.on) .packet {
+    animation: none;
+  }
+
+  & .edge.on .packet {
+    animation: packet-solo 1.4s linear infinite;
+  }
+}
+
+@keyframes packet-solo {
+  0% {
+    stroke-dashoffset: 8px;
+    opacity: 1;
+  }
+  70%,
+  100% {
+    stroke-dashoffset: calc(var(--len) * -1px);
+    opacity: 1;
+  }
+}
+
+.diagram-tall {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .diagram-wide {
+    display: none;
+  }
+
+  .diagram-tall {
+    display: block;
+  }
+}
+
+/*------------------------ STEPS ---------------------------*/
+.steps {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+  list-style: none;
+
+  & li {
+    display: flex;
+    counter-increment: step;
+  }
+
+  & button {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1rem;
+    border: 0;
+    border-radius: 14px;
+    background: none;
+    color: #c9dcda;
+    font:
+      0.9rem/1.55 "Space Mono",
+      monospace;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  & strong {
+    color: var(--text-1);
+    font:
+      bold 1.1rem/1.3 Iosevka,
+      "Space Mono",
+      monospace;
+
+    &::before {
+      content: counter(step) ". ";
+    }
+  }
+
+  & button:hover,
+  & button[aria-pressed="true"] {
+    background: var(--surface-2);
+  }
+
+  & button[aria-pressed="true"] strong {
+    color: var(--signal);
+  }
+}
+
+/* On phones the steps become a strip under the diagram, so both stay in view. */
+@media (max-width: 1080px) {
+  .steps {
+    grid-auto-columns: min(78%, 20rem);
+    margin-inline: -1rem;
+    padding: 4px 1rem 0.75rem;
+    overflow-x: auto;
+    scroll-padding-inline: 1rem;
+    scroll-snap-type: x mandatory;
+
+    & li {
+      scroll-snap-align: start;
+    }
+
+    & button {
+      background: var(--panel);
+    }
+  }
+}
+
+/*------------------------ NOTES ---------------------------*/
+.project-notes {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 3rem;
+  margin-top: 4rem;
+
+  & h3 {
+    margin: 1.75rem 0 0.35rem;
+    color: var(--text-1);
+    font-size: 1.05rem;
+  }
+
+  & p {
+    margin: 0;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  & dl {
+    align-self: start;
+    margin: 0;
+    padding: 1.5rem;
+    border-radius: 24px;
+    background: var(--panel);
+  }
+
+  & dt {
+    color: #9fc4c1;
+    font-size: 0.85rem;
+  }
+
+  & dd {
+    margin: 0.15rem 0 1.1rem;
+    color: var(--text-2);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  & .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.4rem;
+
+    & span {
+      padding: 0.2em 0.6em;
+      border-radius: 0.3em;
+      background: rgba(185, 221, 218, 0.12);
+      color: var(--text-1);
+      font:
+        bold 0.85rem Iosevka,
+        "Space Mono",
+        monospace;
+    }
+  }
+
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.project-screenshot {
+  margin-block: 4rem 0;
+
+  & img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 24px;
+  }
+}
+
+.project-next {
+  margin-top: 4rem;
+
+  & a {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    color: #9fc4c1;
+    text-decoration: none;
+  }
+
+  & img {
+    width: 160px;
+    height: auto;
+    border-radius: 14px;
+  }
+
+  & strong {
+    display: block;
+    color: var(--text-1);
+    font:
+      bold 1.4rem Iosevka,
+      "Space Mono",
+      monospace;
+  }
+
+  & a:hover strong {
+    color: var(--signal);
+  }
+}
+
+/*------------------------ INDEX ---------------------------*/
+.project-index {
+  padding-top: 3rem;
+
+  & section {
+    margin-top: 3.5rem;
+  }
+
+  & .more {
+    margin-top: 3.5rem;
+  }
+}
+
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 2rem 1.5rem;
+  margin: 1.25rem 0 0;
+
+  & a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  & img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+    transition: background-color 0.2s;
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+  }
+
+  & h3 {
+    margin: 0.8rem 0 0.25rem;
+    color: var(--text-1);
+    font:
+      bold 1.3rem Iosevka,
+      "Space Mono",
+      monospace;
+  }
+
+  & p {
+    margin: 0;
+    color: #c9dcda;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  & a:hover {
+    & img {
+      outline-color: var(--signal);
+    }
+
+    & h3 {
+      color: var(--signal);
+    }
+  }
+}

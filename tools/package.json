@@ -1,0 +1,16 @@
+{
+  "name": "vault-tools",
+  "private": true,
+  "type": "module",
+  "description": "Builds the generated parts of the vault: project pages, story lists, thumbnails, social images and the sitemap.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "map": "node map.mjs"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}

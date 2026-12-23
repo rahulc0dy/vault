@@ -1,0 +1,50 @@
+{
+  "title": "Cravyn",
+  "subtitle": "Food delivery",
+  "summary": "A food ordering system for everyone involved: the person who is hungry, the kitchen, and the rider in between.",
+  "category": "Web",
+  "featured": 4,
+  "years": "2024 to 2026",
+  "status": "Live",
+  "team": "Team project",
+  "links": [
+    { "label": "Visit Cravyn", "url": "https://cravyn-web-frontend.vercel.app" },
+    { "label": "Frontend code", "url": "https://github.com/rahulc0dy/cravyn-web-frontend" },
+    { "label": "Backend code", "url": "https://github.com/rahulc0dy/cravyn-backend" }
+  ],
+  "stack": ["Next.js", "Tailwind CSS", "Express", "PostgreSQL", "Prisma", "Zod"],
+  "screenshot": "Cravyn’s home page with the words Crave, Click, Delivered beside a bowl of food",
+  "diagram": {
+    "nodes": [
+      { "id": "customer", "at": [0, 0], "icon": "user", "label": "Customer", "sub": "fills a cart, places an order" },
+      { "id": "owner", "at": [0, 1], "icon": "basket", "label": "Restaurant owner", "sub": "runs the menu and orders" },
+      { "id": "rider", "at": [0, 2], "icon": "map", "label": "Delivery partner", "sub": "brings the food" },
+      { "id": "web", "at": [1, 1], "icon": "browser", "label": "Web app", "sub": "Next.js, one site for every role" },
+      { "id": "api", "at": [2, 1], "icon": "server", "label": "API", "sub": "Express, routes for each role", "kind": "core" },
+      { "id": "tokens", "at": [2, 0], "icon": "key", "label": "Login tokens", "sub": "JWTs in HttpOnly cookies" },
+      { "id": "db", "at": [3, 1], "icon": "db", "label": "PostgreSQL", "sub": "menus, carts, addresses, orders" },
+      { "id": "photos", "at": [3, 0], "icon": "image", "label": "Cloudinary", "sub": "stores the pictures", "kind": "external" },
+      { "id": "mail", "at": [3, 2], "icon": "mail", "label": "Email", "sub": "one-time codes for lost passwords", "kind": "external" }
+    ],
+    "edges": [
+      { "from": "customer", "to": "web" },
+      { "from": "owner", "to": "web" },
+      { "from": "rider", "to": "web" },
+      { "from": "web", "to": "api", "label": "REST" },
+      { "from": "api", "to": "tokens", "both": true },
+      { "from": "api", "to": "db" },
+      { "from": "api", "to": "photos", "out": "right", "in": "left" },
+      { "from": "api", "to": "mail", "out": "right", "in": "left" }
+    ],
+    "steps": [
+      { "title": "Three sides, one site", "text": "Customers, restaurants and delivery partners all use the same web app, each with their own pages.", "show": ["customer", "owner", "rider", "web"] },
+      { "title": "Sign in", "text": "The API hands out a short-lived token and a refresh token, in cookies that page scripts can’t read.", "show": ["web", "api", "tokens"] },
+      { "title": "Order", "text": "Carts, addresses and orders live in a relational PostgreSQL schema.", "show": ["web", "api", "db"] },
+      { "title": "Lean on others", "text": "Pictures go to Cloudinary. Password resets send a one-time code by email.", "show": ["api", "photos", "mail"] }
+    ]
+  },
+  "highlights": [
+    { "title": "Growing without breaking", "text": "A second version of the API runs beside the first, with Prisma and stricter checks, so old routes keep working." },
+    { "title": "Management has a view too", "text": "Staff can approve partner requests, register riders and answer customer questions." }
+  ]
+}

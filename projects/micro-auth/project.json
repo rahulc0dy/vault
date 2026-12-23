@@ -1,0 +1,44 @@
+{
+  "title": "Micro Auth",
+  "summary": "A small login service that other apps can call, so each new project doesn’t have to build sign-in again.",
+  "category": "Systems",
+  "featured": false,
+  "years": "2025",
+  "status": "Paused, work in progress",
+  "team": "Solo",
+  "links": [{ "label": "Source code", "url": "https://github.com/rahulc0dy/micro-auth" }],
+  "stack": ["TypeScript", "Bun", "Hono", "Drizzle", "PostgreSQL", "Zod", "Docker"],
+  "diagram": {
+    "nodes": [
+      { "id": "client", "at": [0, 0], "icon": "browser", "label": "Your app", "sub": "sends a login request", "kind": "external" },
+      { "id": "docs", "at": [0, 1], "icon": "file", "label": "API docs", "sub": "try it out in Swagger UI" },
+      { "id": "gate", "at": [1, 0], "icon": "shield", "label": "Header check", "sub": "turns away unknown callers" },
+      { "id": "limit", "at": [2, 0], "icon": "clock", "label": "Rate limiter", "sub": "slows down guessing" },
+      { "id": "routes", "at": [3, 0], "icon": "hierarchy", "label": "Routes", "sub": "register, login, OAuth, health" },
+      { "id": "password", "at": [3, 1], "icon": "key", "label": "Email and password", "sub": "checked against a bcrypt hash", "kind": "core" },
+      { "id": "db", "at": [2, 1], "icon": "db", "label": "PostgreSQL", "sub": "users, through Drizzle" },
+      { "id": "oauth", "at": [4, 0], "icon": "user", "label": "GitHub login", "sub": "with a signed state cookie" },
+      { "id": "github", "at": [4, 1], "icon": "server", "label": "GitHub", "sub": "confirms who you are", "kind": "external" }
+    ],
+    "edges": [
+      { "from": "docs", "to": "client" },
+      { "from": "client", "to": "gate" },
+      { "from": "gate", "to": "limit" },
+      { "from": "limit", "to": "routes" },
+      { "from": "routes", "to": "password" },
+      { "from": "password", "to": "db", "both": true },
+      { "from": "routes", "to": "oauth" },
+      { "from": "oauth", "to": "github", "both": true }
+    ],
+    "steps": [
+      { "title": "Knock", "text": "Your app calls the service. Interactive docs list every endpoint.", "show": ["client", "docs"] },
+      { "title": "Pass the gate", "text": "Requests need the right header. In production they are also rate limited.", "show": ["client", "gate", "limit", "routes"] },
+      { "title": "Log in by email", "text": "Input is validated, then the password is compared with its bcrypt hash.", "show": ["routes", "password", "db"] },
+      { "title": "Or use GitHub", "text": "GitHub vouches for the user, and the service returns their name and avatar.", "show": ["routes", "oauth", "github"] }
+    ]
+  },
+  "highlights": [
+    { "title": "Easy to run anywhere", "text": "It ships as a Docker image with a health check, and its settings are validated when it starts." },
+    { "title": "Still to come", "text": "Issuing tokens and two-factor codes are planned, but not built yet." }
+  ]
+}

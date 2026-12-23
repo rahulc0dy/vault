@@ -16,9 +16,12 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="The Fun of ASCII Art and Animations — Vault">
   <meta property="og:description" content="Exploring ASCII art animations with Rust and ffmpeg — from image-to-ascii conversion to full frame-by-frame terminal animations.">
-  <meta property="og:image" content="https://rahulc0dy.is-a.dev/stories/the-fun-of-ascii-art-and-animations/og-image.png">
+  <meta property="og:image" content="https://rahulc0dy.is-a.dev/assets/generated/og/story-the-fun-of-ascii-art-and-animations.png" />
   <meta property="og:url" content="https://rahulc0dy.is-a.dev/stories/the-fun-of-ascii-art-and-animations/">
   <meta property="og:site_name" content="Vault">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The fun of ASCII art and animations" />
   <meta property="article:published_time" content="2025-07-05">
   <meta property="article:author" content="Rahul Chakraborty">
 
@@ -26,7 +29,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The Fun of ASCII Art and Animations — Vault">
   <meta name="twitter:description" content="Exploring ASCII art animations with Rust and ffmpeg — from image-to-ascii conversion to terminal animations.">
-  <meta name="twitter:image" content="https://rahulc0dy.is-a.dev/stories/the-fun-of-ascii-art-and-animations/og-image.png">
+  <meta name="twitter:image" content="https://rahulc0dy.is-a.dev/assets/generated/og/story-the-fun-of-ascii-art-and-animations.png" />
 
   <!-- Styles & Scripts -->
   <link href="../../common.css" rel="stylesheet">
@@ -39,7 +42,7 @@
 <header class="blog-header">
   <h1>The fun of ASCII art and animations</h1>
   <p>
-    <span class="blog-date">5 July 2025</span> . <span class="read-time">12 min read</span>
+    <time class="blog-date" datetime="2025-07-05">5 July 2025</time> <time-ago datetime="2025-07-05"></time-ago> <span class="read-time">9 min read</span>
   </p>
   <div class="tags">
     <span title="rust"></span>
@@ -101,7 +104,7 @@
     but I will have to store the ascii text so that I don't convert the video to frames or frames to ascii every time I
     run it. It will effectively be cached in a <code>.txt</code> file let's say.
   </p>
-  <h5>Understanding what was already done</h5>
+  <h5 id="main-content">Understanding what was already done</h5>
   <p>
     Let's look back at what the rust implementation of the image to ascii converter did. I was using two crates for this
     program, the <code>image</code> and the <code>clap</code> crates.
@@ -297,12 +300,24 @@ struct Cli {
     Here is a demo video of the animation.
   </p>
   <video autoplay loop muted playsinline preload="metadata" loading="lazy" style="border-radius: 18px" width="500">
-    <source src="demo-video.mp4" type="video/mp4">
+    <source src="demo-video-web.mp4" type="video/mp4">
   </video>
   <p>The ascii output wasn't as smooth, and also my video choice was not particularly good</p>
-  <video autoplay loop muted playsinline preload="metadata" loading="lazy" src="demo-output.mp4" style="border-radius: 18px" width="500"></video>
+  <video autoplay loop muted playsinline preload="metadata" loading="lazy" src="demo-output-web.mp4" style="border-radius: 18px" width="500"></video>
   <p>That's all in this story, see you in the next one.</p>
 </article>
+<!-- story-nav:start -->
+<nav class="story-nav" aria-label="More stories">
+  <a class="older" href="/stories/going-back-to-the-roots/">
+    <img class="story-thumb" src="/assets/generated/thumbnails/going-back-to-the-roots.svg" alt="" width="640" height="360" loading="lazy" decoding="async" />
+    <span>Older story<strong>Going Back To The Roots</strong></span>
+  </a>
+  <a class="newer" href="/stories/testing-shaders-locally/">
+    <img class="story-thumb" src="/assets/generated/thumbnails/testing-shaders-locally.svg" alt="" width="640" height="360" loading="lazy" decoding="async" />
+    <span>Newer story<strong>Testing shaders locally</strong></span>
+  </a>
+</nav>
+<!-- story-nav:end -->
 <site-footer></site-footer>
 </body>
 </html>
