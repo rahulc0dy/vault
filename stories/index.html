@@ -16,15 +16,18 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Stories — Vault">
   <meta property="og:description" content="Blog posts and stories by Rahul Chakraborty about game development, graphics programming, and creative coding.">
-  <meta property="og:image" content="https://rahulc0dy.is-a.dev/assets/images/og-image.png">
+  <meta property="og:image" content="https://rahulc0dy.is-a.dev/assets/generated/og/stories.png" />
   <meta property="og:url" content="https://rahulc0dy.is-a.dev/stories/">
   <meta property="og:site_name" content="Vault">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Stories" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Stories — Vault">
   <meta name="twitter:description" content="Blog posts and stories by Rahul Chakraborty about game development, graphics programming, and creative coding.">
-  <meta name="twitter:image" content="https://rahulc0dy.is-a.dev/assets/images/og-image.png">
+  <meta name="twitter:image" content="https://rahulc0dy.is-a.dev/assets/generated/og/stories.png" />
 
   <!-- Styles & Scripts -->
   <link href="../common.css" rel="stylesheet" type="text/css">
@@ -36,50 +39,38 @@
 <main class="wrapper">
   <h2>My experiences and thoughts as stories</h2>
   <div class="stories-container" id="stories-container">
-    <h3 class="release-time">Recent</h3>
+    <!-- stories:start -->
+    <a class="story-latest" href="/stories/testing-shaders-locally/">
+      <img src="/assets/generated/thumbnails/testing-shaders-locally.svg" alt="" width="640" height="360" />
+      <span class="story-latest-text">
+        <span class="release-time">Latest</span>
+        <strong>Testing shaders locally</strong>
+        <span>Building a local GLSL shader viewer with C++, glfw, glad, and imgui — because my internet was too bad for Shadertoy.</span>
+        <span class="story-meta"><time datetime="2025-07-20">20 July 2025</time> <time-ago datetime="2025-07-20"></time-ago> <span class="tags"><span title="cpp"></span> <span title="graphics"></span></span></span>
+      </span>
+    </a>
+    <story-list>
+    <h3 class="release-time">2025</h3>
     <ul class="stories-list">
-      <li>
-        <a href="/stories/testing-shaders-locally">Testing shaders locally <span
-          class="story-date">20 July 2025</span>
-          <div class="tags" style="display: inline">
-            <span title="cpp"></span>
-            <span title="graphics"></span>
-          </div>
-        </a>
-      </li>
-      <li>
-        <a href="/stories/the-fun-of-ascii-art-and-animations">The fun of ASCII art and Animations <span
-          class="story-date">5 July 2025</span>
-          <div class="tags" style="display: inline">
-            <span title="rust"></span>
-            <span title="ffmpeg"></span>
-          </div>
-        </a>
-      </li>
-      <li>
-        <a href="/stories/going-back-to-the-roots">Going Back To The Roots <span
-          class="story-date">21 June 2025</span>
-          <div class="tags" style="display: inline">
-            <span title="html"></span>
-            <span title="css"></span>
-            <span title="js"></span>
-          </div>
-        </a>
-      </li>
+    <li>
+      <a href="/stories/the-fun-of-ascii-art-and-animations/">
+        <img class="story-thumb" src="/assets/generated/thumbnails/the-fun-of-ascii-art-and-animations.svg" alt="" width="640" height="360" loading="lazy" decoding="async" />
+        <span class="story-title">The fun of ASCII art and animations</span>
+        <span class="tags"><span title="rust"></span> <span title="ffmpeg"></span></span>
+        <time class="story-date" datetime="2025-07-05">5 July 2025</time>
+      </a>
+    </li>
+    <li>
+      <a href="/stories/going-back-to-the-roots/">
+        <img class="story-thumb" src="/assets/generated/thumbnails/going-back-to-the-roots.svg" alt="" width="640" height="360" loading="lazy" decoding="async" />
+        <span class="story-title">Going Back To The Roots</span>
+        <span class="tags"><span title="html"></span> <span title="css"></span> <span title="js"></span></span>
+        <time class="story-date" datetime="2025-06-21">21 June 2025</time>
+      </a>
+    </li>
     </ul>
-    <h3 class="release-time">Last Week</h3>
-    <ul class="stories-list">
-      <li>
-        <a href="/stories/going-back-to-the-roots">Going Back To The Roots <span
-          class="story-date">21 June 2025</span>
-          <div class="tags" style="display: inline">
-            <span title="html"></span>
-            <span title="css"></span>
-            <span title="js"></span>
-          </div>
-        </a>
-      </li>
-    </ul>
+    </story-list>
+    <!-- stories:end -->
   </div>
 </main>
 <site-footer></site-footer>

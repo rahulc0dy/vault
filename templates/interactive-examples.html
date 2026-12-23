@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta name="color-scheme" content="only dark">
+  <meta name="robots" content="noindex">
+
+  <title>Interactive parts for stories — Vault</title>
+  <meta name="description" content="Working examples of everything a story can contain, with the code to copy.">
+  <link rel="icon" type="image/png" href="/assets/icons/alien-icon.png">
+
+  <link href="/common.css" rel="stylesheet">
+  <link href="/stories/story-styles.css" rel="stylesheet">
+  <script defer src="/common.js"></script>
+  <style>
+    [data-example] + code-block {
+      display: block;
+      margin-top: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+<site-navbar></site-navbar>
+<header class="blog-header">
+  <h1>Interactive parts for stories</h1>
+  <p>Working examples, each followed by the code to copy</p>
+</header>
+<article class="blog-content">
+  <h5>Code that readers can change</h5>
+  <p>
+    <code>live-code</code> takes any mix of HTML, CSS and JavaScript and shows the result below it. It runs in a
+    sandboxed frame, so nothing a reader types can touch the story.
+  </p>
+  <div data-example>
+    <live-code title="An alien that jumps when clicked" height="150">
+      <script type="text/plain" data-lang="html">
+        <img src="/assets/icons/alien-icon.png" alt="Alien">
+        <p>Click the alien.</p>
+      </script>
+      <script type="text/plain" data-lang="css">
+        img { width: 64px; image-rendering: pixelated; cursor: pointer; }
+      </script>
+      <script type="text/plain" data-lang="js">
+        const alien = document.querySelector("img");
+        alien.onclick = () =>
+          alien.animate({ translate: ["0", "0 -40px", "0"] }, 400);
+      </script>
+    </live-code>
+  </div>
+
+  <h5>A live shader</h5>
+  <p>
+    <code>shader-canvas</code> runs a fragment shader written the Shadertoy way. Move the pointer over this one. Leave
+    out <code>editable</code> to show only the picture. It pauses when it is off screen.
+  </p>
+  <div data-example>
+    <shader-canvas label="Rings of light that follow the pointer" height="260" editable>
+      <script type="x-shader/fragment">
+        void mainImage(out vec4 color, in vec2 pixel) {
+          vec2 uv = (pixel - 0.5 * iResolution.xy) / iResolution.y;
+          vec2 mouse = (iMouse.xy - 0.5 * iResolution.xy) / iResolution.y;
+          float rings = sin(24.0 * length(uv - mouse) - 3.0 * iTime);
+          vec3 teal = vec3(0.09, 0.90, 0.82);
+          color = vec4(teal * smoothstep(0.0, 1.0, rings) * 0.8, 1.0);
+        }
+      </script>
+    </shader-canvas>
+  </div>
+
+  <h5>Your own component</h5>
+  <p>
+    Put a script next to the story and point a new tag at it. It is only downloaded when a reader scrolls near it. This
+    one is <a href="/templates/dice-roll.js">dice-roll.js</a>, a good file to start from.
+  </p>
+  <div data-example>
+    <dice-roll component="./dice-roll.js" sides="6"></dice-roll>
+  </div>
+  <p>
+    When a second story needs the same component, move the file to <code>components/dice-roll/dice-roll.js</code> and
+    drop the <code>component</code> attribute.
+  </p>
+
+  <h5>Highlighted code</h5>
+  <p>
+    <code>code-block</code> colours code that readers only need to look at.
+  </p>
+  <div data-example>
+    <code-block language="js"><pre><code>const answer = 6 * 7;
+console.log(`The answer is ${answer}`);</code></pre></code-block>
+  </div>
+
+  <h5>How long ago</h5>
+  <p>
+    <code>time-ago</code> is worked out when the page is opened, so it is always right.
+  </p>
+  <div data-example>
+    I started this site <time-ago datetime="2025-06-21"></time-ago>.
+  </div>
+</article>
+<site-footer></site-footer>
+
+<script>
+  // Prints the code of every example, so what you copy is exactly what runs.
+  for (const example of document.querySelectorAll("[data-example]")) {
+    const lines = example.innerHTML.replaceAll('=""', "").replace(/^\s*\n|\s+$/g, "").split("\n");
+    const indent = new RegExp(`^ {0,${lines[0].search(/\S/)}}`);
+    const code = document.createElement("code");
+    code.textContent = lines.map((line) => line.replace(indent, "")).join("\n");
+    const pre = document.createElement("pre");
+    const block = document.createElement("code-block");
+    block.setAttribute("language", "html");
+    pre.append(code);
+    block.append(pre);
+    example.after(block);
+  }
+</script>
+</body>
+</html>

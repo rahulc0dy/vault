@@ -1,0 +1,45 @@
+{
+  "title": "Drift-aware forecasting",
+  "summary": "Forecasts a range instead of a single number, notices when the world has changed, and corrects itself.",
+  "category": "AI and data",
+  "featured": false,
+  "years": "2026",
+  "status": "Research project",
+  "team": "Solo",
+  "links": [{ "label": "Source code", "url": "https://github.com/rahulc0dy/prob-forecasting" }],
+  "stack": ["Python", "PyTorch", "LightGBM", "statsmodels", "Conformal prediction"],
+  "diagram": {
+    "nodes": [
+      { "id": "data", "at": [0, 1], "icon": "bars", "label": "Daily demand", "sub": "restaurants and city footfall" },
+      { "id": "models", "at": [1, 1], "icon": "cube", "label": "13 models", "sub": "from naive to LSTM, one interface" },
+      { "id": "forecast", "at": [2, 1], "icon": "curve", "label": "Forecast", "sub": "a full range of likely values", "kind": "core" },
+      { "id": "compare", "at": [3, 1], "icon": "scales", "label": "Reality check", "sub": "compare once the day has passed" },
+      { "id": "drift", "at": [4, 1], "icon": "bell", "label": "Drift detectors", "sub": "is the forecast still trustworthy?" },
+      { "id": "policy", "at": [4, 0], "icon": "hierarchy", "label": "Policy", "sub": "wait, watch, adjust or retrain" },
+      { "id": "recalibrate", "at": [2, 0], "icon": "tool", "label": "Recalibrate", "sub": "widen or narrow the range" },
+      { "id": "retrain", "at": [1, 0], "icon": "loop", "label": "Retrain", "sub": "on a limited budget" }
+    ],
+    "edges": [
+      { "from": "data", "to": "models" },
+      { "from": "models", "to": "forecast" },
+      { "from": "forecast", "to": "compare" },
+      { "from": "compare", "to": "drift" },
+      { "from": "drift", "to": "policy" },
+      { "from": "policy", "to": "recalibrate" },
+      { "from": "recalibrate", "to": "forecast" },
+      { "from": "policy", "to": "retrain" },
+      { "from": "retrain", "to": "models" }
+    ],
+    "steps": [
+      { "title": "Predict a range", "text": "Every model gives 13 points of a distribution, so you see how unsure it is.", "show": ["data", "models", "forecast"] },
+      { "title": "Wait for the truth", "text": "Forecasts move one day at a time. No model is ever shown data from its own future.", "show": ["forecast", "compare"] },
+      { "title": "Notice the drift", "text": "Detectors watch the errors for signs that the pattern has changed.", "show": ["compare", "drift"] },
+      { "title": "React", "text": "A policy decides whether to wait, shift the range, or spend one of its few retrains.", "show": ["drift", "policy", "recalibrate", "retrain", "forecast", "models"], "edges": ["drift>policy", "policy>recalibrate", "recalibrate>forecast", "policy>retrain", "retrain>models"] }
+    ]
+  },
+  "highlights": [
+    { "title": "Tested on a real shock", "text": "Melbourne’s pedestrian counts include the 2020 and 2021 lockdowns, a change with known dates." },
+    { "title": "Adjusting often beats retraining", "text": "On synthetic data, shifting the range alone beat retraining at the perfect moment in 19 of 20 abrupt-change runs." },
+    { "title": "Accurate isn’t the same as honest", "text": "On Melbourne, the most accurate model’s 90% range held only 71% of outcomes. Recalibration raised that to 88%." }
+  ]
+}

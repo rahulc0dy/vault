@@ -1,36 +1,28 @@
-customElements.define("project-card", class extends HTMLElement {
-  #project;
-  #href;
-  #title;
-
-  constructor() {
-    super();
-    this.#project = this.getAttribute("project");
-    this.#href = this.getAttribute("href");
-    this.#title = this.getAttribute("title");
-  }
-
-  connectedCallback() {
-    const link = this.#href || `http://github.com/rahulc0dy/${this.#project}`;
-    this.innerHTML = html`
-      <a target="_blank" referrerpolicy="no-referrer" href="${link}">
-        <img src=${this.getCardImage()} alt="${this.getCardTitle()}">
-        <h4>${this.getCardTitle()}</h4>
-      </a>
-    `;
-  }
-
-  getCardImage() {
-    let image = "assets/images/default-project-image.png";
-    if (this.#project) {
-      image = `projects/${this.#project}/thumbnail.png`;
+/**
+ * A card that links to a project page. The homepage cards are written by tools/build.mjs.
+ *
+ *   <project-card href="/projects/avs-peg/" image="/projects/avs-peg/thumbnail.webp" title="AVS"></project-card>
+ */
+customElements.define(
+  "project-card",
+  class extends HTMLElement {
+    connectedCallback() {
+      const title = this.getAttribute("title");
+      const image = this.getAttribute("image");
+      // Keep the browser from showing the title as a tooltip over the whole card.
+      this.removeAttribute("title");
+      this.innerHTML = html`
+        <a href="${this.getAttribute("href")}">
+          <img
+            class="${image.endsWith(".svg") ? "drawing" : ""}"
+            src="${image}"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+          <h4>${title}</h4>
+        </a>
+      `;
     }
-    return image;
   }
-
-  getCardTitle() {
-    if (this.#title) return this.#title;
-    return this.#project.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
-  }
-
-});
+);

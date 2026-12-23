@@ -1,0 +1,42 @@
+{
+  "title": "Farm Land",
+  "summary": "A top-down farming game where crops grow by the in-game day, but only if you remember to water them.",
+  "category": "Games and simulation",
+  "featured": false,
+  "years": "2025",
+  "status": "Playable prototype",
+  "team": "Solo",
+  "links": [{ "label": "Source code", "url": "https://github.com/rahulc0dy/farm-land" }],
+  "stack": ["Godot 4", "GDScript", "Shaders"],
+  "diagram": {
+    "nodes": [
+      { "id": "player", "at": [0, 1], "icon": "user", "label": "Farmer", "sub": "walks, chops, tills and waters" },
+      { "id": "hit", "at": [1, 1], "icon": "tool", "label": "Tool swing", "sub": "touches whatever is in reach" },
+      { "id": "trees", "at": [1, 0], "icon": "tree", "label": "Trees and rocks", "sub": "shake, break, drop logs and stone" },
+      { "id": "crop", "at": [2, 1], "icon": "plant", "label": "Crop", "sub": "corn or tomato, grows in stages", "kind": "core" },
+      { "id": "clock", "at": [2, 0], "icon": "clock", "label": "Game clock", "sub": "announces each new day" },
+      { "id": "light", "at": [3, 0], "icon": "sun", "label": "Day and night", "sub": "tints the whole scene" },
+      { "id": "harvest", "at": [3, 1], "icon": "basket", "label": "Harvest", "sub": "drops when the crop is ready" },
+      { "id": "inventory", "at": [4, 1], "icon": "table", "label": "Inventory", "sub": "counts what you pick up" }
+    ],
+    "edges": [
+      { "from": "player", "to": "hit" },
+      { "from": "hit", "to": "trees" },
+      { "from": "hit", "to": "crop", "label": "water" },
+      { "from": "clock", "to": "light" },
+      { "from": "clock", "to": "crop", "label": "new day" },
+      { "from": "crop", "to": "harvest" },
+      { "from": "harvest", "to": "inventory" }
+    ],
+    "steps": [
+      { "title": "Swing a tool", "text": "The farmer is a small state machine. Each tool only affects the things made for it.", "show": ["player", "hit", "trees"] },
+      { "title": "Water the crop", "text": "The first watering starts the crop’s own calendar.", "show": ["hit", "crop"] },
+      { "title": "Let time pass", "text": "One clock drives everything: the light changes, and watered crops move to their next stage.", "show": ["clock", "light", "crop"] },
+      { "title": "Gather", "text": "Ripe crops drop their harvest. Walk over it to add it to the inventory.", "show": ["crop", "harvest", "inventory"] }
+    ]
+  },
+  "highlights": [
+    { "title": "Small parts, reused", "text": "Trees, rocks and crops share the same “got hit” component and react to it in their own way." },
+    { "title": "Borrowed art", "text": "The world is drawn with the Sprout Lands asset packs by Cup Nooble." }
+  ]
+}

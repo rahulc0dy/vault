@@ -13,7 +13,7 @@
   font-display: swap;
   font-weight: normal;
   font-style: normal;
-  src: url("assets/fonts/SpaceMono-Regular.ttf") format("truetype");
+  src: url("assets/fonts/web/SpaceMono-Regular.woff2") format("woff2");
 }
 
 @font-face {
@@ -21,7 +21,7 @@
   font-display: swap;
   font-weight: normal;
   font-style: italic;
-  src: url("assets/fonts/SpaceMono-Italic.ttf") format("truetype");
+  src: url("assets/fonts/web/SpaceMono-Italic.woff2") format("woff2");
 }
 
 @font-face {
@@ -29,7 +29,7 @@
   font-display: swap;
   font-weight: normal;
   font-style: normal;
-  src: url("assets/fonts/JetBrainsMono[wght].ttf") format("truetype");
+  src: url("assets/fonts/web/JetBrainsMono.woff2") format("woff2");
 }
 
 @font-face {
@@ -37,7 +37,7 @@
   font-display: swap;
   font-weight: normal;
   font-style: italic;
-  src: url("assets/fonts/JetBrainsMono-Italic[wght].ttf") format("truetype");
+  src: url("assets/fonts/web/JetBrainsMono-Italic.woff2") format("woff2");
 }
 
 @font-face {
@@ -45,13 +45,13 @@
   font-display: swap;
   font-weight: 200;
   font-style: normal;
-  src: url("assets/fonts/MiriamLibre-Regular.ttf") format("truetype");
+  src: url("assets/fonts/web/MiriamLibre-Regular.woff2") format("woff2");
 }
 
 @font-face {
   font-family: 'Iosevka';
   font-display: swap;
-  src: url('assets/fonts/Iosevka-Bold.woff2') format('woff2');
+  src: url('assets/fonts/web/Iosevka-Bold.woff2') format('woff2');
   font-weight: bold;
   font-style: normal;
 }
@@ -59,21 +59,22 @@
 @font-face {
   font-family: 'Iosevka';
   font-display: swap;
-  src: url('assets/fonts/Iosevka-Italic.woff2') format('woff2');
+  src: url('assets/fonts/web/Iosevka-Italic.woff2') format('woff2');
   font-style: italic;
 }
 
 @font-face {
   font-family: 'Iosevka';
   font-display: swap;
-  src: url('assets/fonts/Iosevka-ExtraBold.woff2') format('woff2');
+  src: url('assets/fonts/web/Iosevka-ExtraBold.woff2') format('woff2');
   font-weight: 800;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Pixelify Sans Variable';
-  src: url('assets/fonts/PixelifySans-VariableFont_wght.ttf') format('truetype');
+  font-display: swap;
+  src: url('assets/fonts/web/PixelifySans.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
 }
@@ -115,7 +116,6 @@
 
   --text-1: #B9DDDA;
   --text-2: #ffffff;
-  ---text-3: #c5c5c5;
 
   --bg-clr: var(--surface-1);
   --text-clr: var(--text-2);
@@ -166,6 +166,11 @@
       display: none;
       content: "";
     }
+  }
+
+  video {
+    max-width: 100%;
+    height: auto;
   }
 
   a {
@@ -237,6 +242,18 @@
       &:hover {
         object-position: calc(-1 * var(--image-size)) 0;
         animation: sprite-sheet 1s infinite steps(5);
+      }
+    }
+
+    @media (max-width: 560px) {
+      & nav {
+        gap: 0;
+        padding: 0.75rem 0.5rem;
+      }
+
+      & a {
+        padding: 0.5rem 0.25rem;
+        font-size: clamp(0.75rem, 3.6vw, 1rem);
       }
     }
   }
@@ -694,3 +711,14 @@ kbd > kbd {
 
 }
 
+/* Hold still for people who ask their system for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

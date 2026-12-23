@@ -1,0 +1,52 @@
+{
+  "title": "PenguinDB",
+  "summary": "A SQL database built from scratch in Go. It speaks the PostgreSQL protocol, and stores everything in its own LSM-tree engine.",
+  "category": "Systems",
+  "featured": 2,
+  "years": "2026",
+  "status": "In development",
+  "team": "Team project at Makeshift Engineering",
+  "links": [{ "label": "Source code", "url": "https://github.com/makeshift-engineering/penguin-db" }],
+  "stack": ["Go", "gRPC", "Protocol Buffers", "PostgreSQL wire protocol", "LSM tree"],
+  "diagram": {
+    "groups": [
+      { "label": "SQL gateway", "nodes": ["wire", "parser", "planner", "executor"] },
+      { "label": "Storage node", "nodes": ["api", "wal", "memtable", "sstables", "compactor"] }
+    ],
+    "nodes": [
+      { "id": "client", "at": [0, 0], "icon": "terminal", "label": "psql or the CLI", "sub": "sends plain SQL", "kind": "external" },
+      { "id": "wire", "at": [1, 0], "icon": "server", "label": "Wire server", "sub": "talks like PostgreSQL" },
+      { "id": "parser", "at": [2, 0], "icon": "code", "label": "Parser", "sub": "text to tokens to syntax tree" },
+      { "id": "planner", "at": [3, 0], "icon": "hierarchy", "label": "Planner", "sub": "picks the steps to run" },
+      { "id": "executor", "at": [4, 0], "icon": "gear", "label": "Executor", "sub": "turns rows into keys and values" },
+      { "id": "api", "at": [4, 1], "icon": "server", "label": "Key-value API", "sub": "get, scan, batch, snapshot" },
+      { "id": "wal", "at": [3, 1], "icon": "list", "label": "Write-ahead log", "sub": "on disk before anything else" },
+      { "id": "memtable", "at": [2, 1], "icon": "chip", "label": "Memtable", "sub": "a sorted skip list in memory", "kind": "core" },
+      { "id": "sstables", "at": [1, 1], "icon": "files", "label": "SSTables", "sub": "sorted files with Bloom filters" },
+      { "id": "compactor", "at": [0, 1], "icon": "merge", "label": "Compactor", "sub": "merges files, drops old values" }
+    ],
+    "edges": [
+      { "from": "client", "to": "wire", "label": "SQL" },
+      { "from": "wire", "to": "parser" },
+      { "from": "parser", "to": "planner" },
+      { "from": "planner", "to": "executor" },
+      { "from": "executor", "to": "api", "label": "gRPC" },
+      { "from": "api", "to": "wal", "label": "write" },
+      { "from": "wal", "to": "memtable" },
+      { "from": "memtable", "to": "sstables", "label": "flush" },
+      { "from": "sstables", "to": "compactor", "both": true }
+    ],
+    "steps": [
+      { "title": "Connect", "text": "Any client that can use PostgreSQL’s simple query protocol can connect, psql included.", "show": ["client", "wire"] },
+      { "title": "Understand the SQL", "text": "The lexer and parser build a syntax tree, then the planner turns it into steps. The lexer, parser and tree are my part.", "show": ["wire", "parser", "planner", "executor"] },
+      { "title": "Speak in keys", "text": "Rows become key-value pairs and cross over to the storage node through gRPC.", "show": ["executor", "api"] },
+      { "title": "Write safely", "text": "A write goes to the log first and then to memory, so a crash can be replayed.", "show": ["api", "wal", "memtable"] },
+      { "title": "Settle on disk", "text": "Full memtables become sorted files. The compactor merges them in the background.", "show": ["memtable", "sstables", "compactor"] }
+    ]
+  },
+  "highlights": [
+    { "title": "Tested against the real thing", "text": "The same queries run on PenguinDB and on a live PostgreSQL server, and the results have to match." },
+    { "title": "Reads stay steady", "text": "Snapshots give a reader one fixed point in time while writes carry on around it." },
+    { "title": "What it can’t do yet", "text": "There are no transactions. Each statement commits on its own." }
+  ]
+}

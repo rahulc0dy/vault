@@ -1,0 +1,49 @@
+{
+  "title": "SleuthSOC",
+  "summary": "An AI agent that investigates security alerts and has to back every sentence of its report with a real log record.",
+  "category": "AI and data",
+  "featured": 1,
+  "years": "2026",
+  "status": "In development",
+  "team": "Solo",
+  "links": [{ "label": "Source code", "url": "https://github.com/rahulc0dy/sleuth-soc" }],
+  "stack": ["Python", "SQLite", "Sigma", "Starlette", "React", "MCP", "Docker"],
+  "diagram": {
+    "nodes": [
+      { "id": "logs", "at": [0, 1], "icon": "list", "label": "Raw logs", "sub": "Sysmon, Windows Security, Splunk" },
+      { "id": "tables", "at": [1, 1], "icon": "table", "label": "Event tables", "sub": "logins, processes, network, DNS" },
+      { "id": "rules", "at": [1, 0], "icon": "search", "label": "Sigma rules", "sub": "flag suspicious events" },
+      { "id": "siem", "at": [3, 0], "icon": "server", "label": "Wazuh or Elastic", "sub": "live alerts from a SIEM", "kind": "external" },
+      { "id": "alert", "at": [2, 0], "icon": "bell", "label": "Alert", "sub": "with a time window to look into" },
+      { "id": "agent", "at": [2, 1], "icon": "brain", "label": "Agent", "sub": "keeps rival explanations open", "kind": "core" },
+      { "id": "context", "at": [2, 2], "icon": "files", "label": "Company context", "sub": "assets, people, runbooks, past cases" },
+      { "id": "checks", "at": [3, 1], "icon": "shield", "label": "Claim checks", "sub": "code rereads every cited record" },
+      { "id": "verdict", "at": [4, 1], "icon": "scales", "label": "Verdict", "sub": "a report with sources" },
+      { "id": "analyst", "at": [4, 2], "icon": "user", "label": "Analyst", "sub": "makes the final call", "kind": "external" }
+    ],
+    "edges": [
+      { "from": "logs", "to": "tables" },
+      { "from": "tables", "to": "rules" },
+      { "from": "rules", "to": "alert" },
+      { "from": "siem", "to": "alert" },
+      { "from": "alert", "to": "agent" },
+      { "from": "agent", "to": "tables", "both": true, "label": "read-only" },
+      { "from": "context", "to": "agent" },
+      { "from": "agent", "to": "checks" },
+      { "from": "checks", "to": "verdict" },
+      { "from": "verdict", "to": "analyst" }
+    ],
+    "steps": [
+      { "title": "Tidy the logs", "text": "Loaders turn messy Windows logs into four plain tables. Broken records are counted, not fatal.", "show": ["logs", "tables"] },
+      { "title": "Raise an alert", "text": "Sigma rules scan the tables, or a SIEM sends an alert of its own.", "show": ["tables", "rules", "alert", "siem"] },
+      { "title": "Investigate", "text": "The model suggests queries, code picks one and runs it. The model never touches SQL or a shell.", "show": ["alert", "agent", "tables", "context"], "edges": ["alert>agent", "agent>tables", "context>agent"] },
+      { "title": "Check the claims", "text": "Each claim is compared with the records it cites. Anything unsupported is demoted to a guess.", "show": ["agent", "checks"] },
+      { "title": "Hand it over", "text": "The agent recommends a verdict, or says it can't tell. A person decides what to do.", "show": ["checks", "verdict", "analyst"] }
+    ]
+  },
+  "highlights": [
+    { "title": "“I don’t know” is a valid answer", "text": "When two explanations are both supported, the case is escalated even if the model says it is solved." },
+    { "title": "No peeking at the future", "text": "Company context is filtered to what was known when the alert fired, so tests can’t leak the answer." },
+    { "title": "Every step is on record", "text": "Each tool call goes into a hash-chained audit log that can be verified afterwards." }
+  ]
+}

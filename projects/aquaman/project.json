@@ -1,0 +1,44 @@
+{
+  "title": "AquaMan",
+  "subtitle": "Smart water tank",
+  "summary": "An Arduino watches the water level and a small model decides when to run the pump, so the tank never overflows or runs dry.",
+  "category": "AI and data",
+  "featured": false,
+  "years": "2025",
+  "status": "Prototype",
+  "team": "Team project",
+  "links": [{ "label": "Source code", "url": "https://github.com/rahulc0dy/Water-Tank-Management" }],
+  "stack": ["Arduino", "Python", "scikit-learn", "FastAPI", "SQLite", "Next.js"],
+  "diagram": {
+    "nodes": [
+      { "id": "tank", "at": [0, 0], "icon": "tank", "label": "Water tank" },
+      { "id": "sensor", "at": [1, 0], "icon": "sensor", "label": "Ultrasonic sensor", "sub": "measures the gap to the water" },
+      { "id": "arduino", "at": [2, 0], "icon": "chip", "label": "Arduino", "sub": "sends the level twice a second", "kind": "core" },
+      { "id": "controller", "at": [3, 0], "icon": "brain", "label": "Controller", "sub": "KNN model says on or off" },
+      { "id": "pump", "at": [2, 1], "icon": "gear", "label": "Pump", "sub": "switched by a relay" },
+      { "id": "db", "at": [3, 1], "icon": "db", "label": "SQLite", "sub": "every reading is kept" },
+      { "id": "api", "at": [4, 1], "icon": "server", "label": "FastAPI", "sub": "works out water usage" },
+      { "id": "dashboard", "at": [4, 0], "icon": "chart", "label": "Dashboard", "sub": "level, usage and pump state" }
+    ],
+    "edges": [
+      { "from": "tank", "to": "sensor" },
+      { "from": "sensor", "to": "arduino" },
+      { "from": "arduino", "to": "controller", "both": true, "label": "USB serial" },
+      { "from": "arduino", "to": "pump" },
+      { "from": "pump", "to": "tank" },
+      { "from": "controller", "to": "db" },
+      { "from": "db", "to": "api" },
+      { "from": "api", "to": "dashboard" }
+    ],
+    "steps": [
+      { "title": "Measure", "text": "Sound bounces off the water, and the Arduino turns the distance into a percentage.", "show": ["tank", "sensor", "arduino"] },
+      { "title": "Decide", "text": "A Python script feeds the level to a trained model, which answers with a single 0 or 1.", "show": ["arduino", "controller"] },
+      { "title": "Pump", "text": "The Arduino flips a relay, water flows, and the loop starts again.", "show": ["arduino", "pump", "tank"] },
+      { "title": "Look back", "text": "Readings are saved, and a web dashboard shows usage by hour and by day.", "show": ["controller", "db", "api", "dashboard"] }
+    ]
+  },
+  "highlights": [
+    { "title": "Trained on a pretend household", "text": "A simulator generates years of readings with daily routines, leaks and sensor glitches to learn from." },
+    { "title": "Works without the model", "text": "A fallback mode switches the pump at fixed levels: on at 6%, off at 99%." }
+  ]
+}

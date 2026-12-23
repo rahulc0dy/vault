@@ -1,0 +1,37 @@
+# Every push rebuilds the project pages, story lists, thumbnails, social images and sitemap.
+[build]
+  command = "npm ci --prefix tools && npm run build --prefix tools && rm -rf tools/node_modules"
+  publish = "."
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Without these, browsers ask the server about every single file on every visit.
+
+# Fonts never change under the same name. To replace one, give the new file a new name.
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Pictures: kept for a day. For a week after that the old copy is shown while a new one loads.
+[[headers]]
+  for = "/assets/icons/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/assets/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/art/webp/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+# Generated pictures can change with any push, so they are only kept for an hour.
+[[headers]]
+  for = "/assets/generated/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"

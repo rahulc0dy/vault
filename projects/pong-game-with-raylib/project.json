@@ -1,0 +1,38 @@
+{
+  "title": "Pong",
+  "summary": "The classic, written in C++ with raylib. Play the computer, share a keyboard, or join a friend with a room code.",
+  "category": "Games and simulation",
+  "featured": 5,
+  "years": "2025",
+  "status": "Playable",
+  "team": "Solo",
+  "links": [{ "label": "Source code", "url": "https://github.com/rahulc0dy/pong-game-with-raylib" }],
+  "stack": ["C++", "raylib", "ENet", "CMake"],
+  "screenshot": "A game in progress: two paddles, the ball, and the score at the top",
+  "diagram": {
+    "nodes": [
+      { "id": "host", "at": [0, 0], "icon": "user", "label": "Host", "sub": "moves the ball, keeps the score" },
+      { "id": "relay", "at": [1, 0], "icon": "server", "label": "Relay server", "sub": "passes messages along", "kind": "core" },
+      { "id": "guest", "at": [2, 0], "icon": "user", "label": "Guest", "sub": "only controls a paddle" },
+      { "id": "game", "at": [0, 1], "icon": "paddle", "label": "Game loop", "sub": "same speed at any frame rate" },
+      { "id": "rooms", "at": [1, 1], "icon": "key", "label": "Rooms", "sub": "a five-character code, two seats" },
+      { "id": "mirror", "at": [2, 1], "icon": "eye", "label": "Mirror", "sub": "draws what the host sends" }
+    ],
+    "edges": [
+      { "from": "rooms", "to": "relay" },
+      { "from": "game", "to": "host" },
+      { "from": "host", "to": "relay", "both": true },
+      { "from": "relay", "to": "guest", "both": true },
+      { "from": "guest", "to": "mirror" }
+    ],
+    "steps": [
+      { "title": "Share a code", "text": "The host asks the server for a room and reads the code to a friend.", "show": ["host", "relay", "rooms"] },
+      { "title": "Host runs the game", "text": "Only the host’s machine simulates the ball, so both players see the same match.", "show": ["game", "host", "relay"] },
+      { "title": "Guest follows along", "text": "The guest sends paddle moves back and draws the state it receives.", "show": ["relay", "guest", "mirror"] }
+    ]
+  },
+  "highlights": [
+    { "title": "Networking off the main thread", "text": "Messages are read on a background thread and queued, separate from drawing the game." },
+    { "title": "One catch", "text": "For now the game looks for the server on your own computer, so both players need to run on the same machine." }
+  ]
+}
